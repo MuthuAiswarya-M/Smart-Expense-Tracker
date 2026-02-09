@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <h1>💰 Expense Tracker</h1>
+
+    <!-- ICON MENU -->
+    <div class="menu">
+        <button onclick="showSection('add')">➕ Add</button>
+        <button onclick="showSection('history')">📋 History</button>
+        <button onclick="showSection('summary')">📅 Summary</button>
+        <button onclick="showSection('chart')">📊 Chart</button>
+    </div>
+
+    <!-- ADD EXPENSE -->
+    <section id="add" class="card active">
+        <h2>Add Expense</h2>
+
+        <input type="number" id="income" placeholder="Monthly Income (₹)">
+        <input type="date" id="date">
+        <input type="number" id="amount" placeholder="Expense Amount (₹)">
+        <input type="text" id="category" placeholder="Category">
+
+        <button class="primary" onclick="addExpense()">Add Expense</button>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="card">
+        <h2>Expense History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>❌</th>
+                </tr>
+            </thead>
+            <tbody id="expenseTable"></tbody>
+        </table>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="summary" class="card">
+        <h2>Summary</h2>
+        <p id="daily"></p>
+        <p id="monthly"></p>
+        <p id="savings" class="highlight"></p>
+    </section>
+
+    <!-- CHART -->
+    <section id="chart" class="card">
+        <h2>Expense Chart</h2>
+        <canvas id="myChart"></canvas>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
